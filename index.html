@@ -5,39 +5,189 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>GeoHub — Free Geographic Data API</title>
-    <meta name="description" content="A modern REST API to access detailed geographic data — population, coordinates, time zones, and more. Every country, every city, in milliseconds.">
-    <meta name="keywords" content="geographic api, country api, city api, rest api, population data, coordinates api, timezone api, geolocation api, free api">
+    <title>GeoHub — Free Country &amp; City API | REST Countries API</title>
+    <meta name="description" content="GeoHub is a free REST API for country and city data — no API key required. Get population, coordinates, time zones, currencies, flags, and more for every country and city worldwide. Instant JSON responses.">
+    <meta name="keywords" content="free country api, countries api, rest countries api, country data api, city api, geographic data api, country information api, geolocation api free, country population api, country capital api, country flag api, timezone api, currency api, iso code api, api paises, api de paises gratis, api ciudades, geographic rest api, world countries api, all countries api, country details api, open country api, free geo api">
     <meta name="author" content="GeoHub">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://geohub.pm/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://geohub.pm/">
-    <meta property="og:title" content="GeoHub — Free Geographic Data API">
-    <meta property="og:description" content="A modern REST API to access detailed geographic data — population, coordinates, time zones, and more. Every country, every city, in milliseconds.">
+    <meta property="og:title" content="GeoHub — Free Country &amp; City API | REST Countries API">
+    <meta property="og:description" content="Free REST API for country and city data — no API key required. Population, coordinates, time zones, currencies, flags and more for every country worldwide.">
     <meta property="og:site_name" content="GeoHub">
     <meta property="og:image" content="https://geohub.pm/geohub-logo.svg">
+    <meta property="og:locale" content="en_US">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="GeoHub — Free Geographic Data API">
-    <meta name="twitter:description" content="A modern REST API to access detailed geographic data — population, coordinates, time zones, and more. Every country, every city, in milliseconds.">
+    <meta name="twitter:title" content="GeoHub — Free Country &amp; City API | REST Countries API">
+    <meta name="twitter:description" content="Free REST API for country and city data — no API key required. Population, coordinates, time zones, currencies, flags and more for every country worldwide.">
     <meta name="twitter:image" content="https://geohub.pm/geohub-logo.svg">
 
-    <!-- Schema.org structured data -->
+    <!-- Schema.org: SoftwareApplication -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
+      "@type": "SoftwareApplication",
       "name": "GeoHub",
       "url": "https://geohub.pm",
-      "description": "A modern REST API to access detailed geographic data — population, coordinates, time zones, and more.",
+      "description": "GeoHub is a free REST API providing detailed geographic data for every country and city worldwide. Access population, coordinates, time zones, currencies, languages, flags, and ISO codes — no API key required.",
       "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "USD",
+        "description": "Free forever, no API key required"
+      },
+      "featureList": [
+        "Country data API — population, capital, area, languages, currencies, flag",
+        "City data API — coordinates, population, country",
+        "Random country and city endpoints",
+        "IP-based nearest city detection",
+        "No authentication required",
+        "JSON responses",
+        "Time zone data",
+        "ISO 3166-1 alpha-2 and alpha-3 codes",
+        "Pagination and filtering support"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": "1"
+      }
+    }
+    </script>
+
+    <!-- Schema.org: FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is GeoHub API free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. GeoHub is completely free to use with no limits and no API key required. Simply make HTTP GET requests to the endpoints."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an API key to use GeoHub?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No API key is needed. GeoHub is an open REST API — just call the endpoints directly from your app, browser, or curl."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What data does GeoHub return for each country?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GeoHub returns country name, capital city, population, area (km²), official languages, currencies, calling codes, time zones, coordinates (latitude and longitude), flag emoji, and ISO 3166-1 alpha-2 and alpha-3 codes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get data for all countries?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Call GET https://api.geohub.pm/getCountries — it returns a JSON array with data for every country in the database."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I filter cities by population?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The /getCity endpoint accepts minPopulation and maxPopulation query parameters. For example: https://api.geohub.pm/getCity?country=Spain&minPopulation=100000"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does GeoHub support IP geolocation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The /nearme endpoint returns up to 5 cities closest to your IP-based location, with an optional radius in meters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What format does GeoHub return data in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GeoHub always returns JSON. Responses include all fields immediately with no extra steps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the base URL for GeoHub API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The base URL is https://api.geohub.pm — all endpoints are GET requests and require no authentication."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Schema.org: HowTo -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "How to use the GeoHub Country API",
+      "description": "Get started with GeoHub — a free REST API for country and city data — in under 60 seconds.",
+      "totalTime": "PT1M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "No sign-up needed",
+          "text": "GeoHub requires no registration or API key. Skip straight to making requests."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Query a country",
+          "text": "Make a GET request: https://api.geohub.pm/getCountry?country=Spain — you receive a JSON object with population, capital, flag, coordinates, languages, currencies, and more."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Fetch all countries",
+          "text": "Call https://api.geohub.pm/getCountries to receive a complete list of every country in the database."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Query cities",
+          "text": "Use https://api.geohub.pm/getCity?country=France to list cities in a country, with optional population filters and pagination."
+        }
+      ]
+    }
+    </script>
+
+    <!-- Schema.org: WebSite with SearchAction -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "GeoHub",
+      "url": "https://geohub.pm",
+      "description": "Free REST API for country and city geographic data",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://api.geohub.pm/getCountry?country={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
       }
     }
     </script>
@@ -48,6 +198,64 @@
   </head>
   <body>
     <div id="app"></div>
+
+    <!-- Fallback content for crawlers that do not execute JavaScript -->
+    <noscript>
+      <main style="font-family:sans-serif;max-width:900px;margin:0 auto;padding:2rem;color:#111">
+        <h1>GeoHub — Free Country &amp; City REST API</h1>
+        <p>GeoHub is a <strong>free REST API</strong> that provides detailed geographic data for every country and city worldwide. No API key required — just make HTTP GET requests and receive instant JSON responses.</p>
+
+        <h2>Why GeoHub?</h2>
+        <ul>
+          <li>100% free — no sign-up, no API key, no rate limits</li>
+          <li>Every country in the world with full data</li>
+          <li>City data with population, coordinates and more</li>
+          <li>IP-based geolocation endpoint</li>
+          <li>Fast JSON responses in milliseconds</li>
+        </ul>
+
+        <h2>API Endpoints</h2>
+
+        <h3>GET /getCountry</h3>
+        <p>Returns full data for a single country. Example: <code>https://api.geohub.pm/getCountry?country=Spain</code></p>
+        <p>Returns: name, capital, population, area, coordinates, time zones, languages, currencies, flag, ISO codes.</p>
+
+        <h3>GET /getCountries</h3>
+        <p>Returns all countries in the database. Example: <code>https://api.geohub.pm/getCountries</code></p>
+
+        <h3>GET /getRandomCountry</h3>
+        <p>Returns one or more random countries. Example: <code>https://api.geohub.pm/getRandomCountry?limit=3</code></p>
+
+        <h3>GET /getCity</h3>
+        <p>Returns cities filtered by country and optional population range. Example: <code>https://api.geohub.pm/getCity?country=Spain&amp;minPopulation=100000</code></p>
+
+        <h3>GET /getrandomCity</h3>
+        <p>Returns one or more random cities. Example: <code>https://api.geohub.pm/getrandomCity?limit=5</code></p>
+
+        <h3>GET /nearme</h3>
+        <p>Returns up to 5 cities closest to your IP-based location. Example: <code>https://api.geohub.pm/nearme?max=50000</code></p>
+
+        <h2>Data Fields per Country</h2>
+        <p>Each country response includes: official name, capital city, population, area in km², latitude and longitude, time zones, official languages, currencies, flag emoji, ISO 3166-1 alpha-2 code, ISO 3166-1 alpha-3 code.</p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>Is GeoHub free to use?</h3>
+        <p>Yes, GeoHub is completely free with no API key required and no usage limits.</p>
+
+        <h3>What countries does GeoHub cover?</h3>
+        <p>GeoHub covers all countries worldwide.</p>
+
+        <h3>Does GeoHub support IP geolocation?</h3>
+        <p>Yes, the /nearme endpoint detects your location via IP and returns the nearest cities.</p>
+
+        <h3>What format are responses in?</h3>
+        <p>All responses are JSON.</p>
+
+        <p>Base URL: <strong>https://api.geohub.pm</strong> — Website: <strong>https://geohub.pm</strong></p>
+      </main>
+    </noscript>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -1,0 +1,53 @@
+# GeoHub — Free Country & City REST API
+
+> GeoHub is a free, open REST API providing detailed geographic data for every country and city worldwide. No API key or registration required.
+
+## Base URL
+
+https://api.geohub.pm
+
+## Endpoints
+
+### GET /getCountry
+Returns full data for a single country by name.
+- Required: `country` (string, case-insensitive)
+- Example: https://api.geohub.pm/getCountry?country=Spain
+- Returns: name, capital, population, area (km²), coordinates, time zones, languages, currencies, flag, ISO alpha-2, ISO alpha-3
+
+### GET /getCountries
+Returns all countries in the database as a JSON array.
+- No parameters required
+- Example: https://api.geohub.pm/getCountries
+
+### GET /getRandomCountry
+Returns one or more random countries.
+- Optional: `limit` (number, default 1, max 50)
+- Example: https://api.geohub.pm/getRandomCountry?limit=3
+
+### GET /getCity
+Returns cities filtered by country and optional criteria.
+- Required: `country` (string)
+- Optional: `city` (string), `minPopulation` (number), `maxPopulation` (number), `pageSize` (number, max 1000), `page` (number, default 1)
+- Example: https://api.geohub.pm/getCity?country=Spain&city=Madrid&minPopulation=100000
+
+### GET /getrandomCity
+Returns one or more random cities.
+- Optional: `limit` (number, default 1, max 50)
+- Example: https://api.geohub.pm/getrandomCity?limit=5
+
+### GET /nearme
+Returns up to 5 cities closest to the caller's IP-based location.
+- Optional: `max` (number, search radius in meters, default 100000)
+- Example: https://api.geohub.pm/nearme?max=50000
+
+## Key Facts
+
+- License: Free, no restrictions
+- Authentication: None required
+- Response format: JSON
+- Coverage: All countries worldwide, cities with population data
+- Missing city data is fetched automatically from Wikipedia
+
+## Website
+
+https://geohub.pm

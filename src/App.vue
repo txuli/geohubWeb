@@ -9,6 +9,7 @@ import Response from './components/response.vue'
 import ResponseFormatted from './components/responseFormatted.vue'
 import ResponseFormattedCity from './components/responseFormattedCity.vue'
 import EndpointDocs from './components/endpointDocs.vue'
+import Faq from './components/faq.vue'
 import Footer from './components/footer.vue'
 import { requestStore } from './store/requests'
 const request = requestStore()
@@ -39,6 +40,12 @@ const request = requestStore()
           <Title title="ENDPOINTS" />
           <div class="mt-4">
             <EndpointDocs />
+          </div>
+        </div>
+        <div class="mt-16">
+          <Title title="FAQ" />
+          <div class="mt-4">
+            <Faq />
           </div>
         </div>
       </section>

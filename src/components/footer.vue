@@ -30,6 +30,7 @@
             <div class="text-[9px] text-[#818cf8]/50 tracking-[0.2em] uppercase mb-3">Resources</div>
             <a href="#live-explorer" class="block text-[11px] text-white/30 hover:text-white/70 transition-colors duration-200">Live Explorer</a>
             <a href="#endpoints" class="block text-[11px] text-white/30 hover:text-white/70 transition-colors duration-200">Documentation</a>
+            <a href="#faq" class="block text-[11px] text-white/30 hover:text-white/70 transition-colors duration-200">FAQ</a>
             <a href="https://github.com/txuli/geohub" target="_blank" class="block text-[11px] text-white/30 hover:text-white/70 transition-colors duration-200">GitHub</a>
           </div>
         </div>

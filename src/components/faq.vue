@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import { Card } from '@/components/ui/card'
 
 interface FaqItem {
   question: string
@@ -42,35 +43,19 @@ const items: FaqItem[] = [
     answer: 'The base URL is https://api.geohub.pm — all endpoints are GET requests and require no authentication.'
   }
 ]
-
-const open = ref<number | null>(0)
-
-function toggle(index: number) {
-  open.value = open.value === index ? null : index
-}
 </script>
 
 <template>
-  <div class="space-y-2 font-terminal">
-    <div
-      v-for="(item, index) in items"
-      :key="item.question"
-      class="border border-indigo-600/15 rounded-md overflow-hidden"
-    >
-      <button
-        @click="toggle(index)"
-        class="w-full flex items-center justify-between px-4 py-3 bg-[#0F0F20] hover:bg-[#161630] transition-colors duration-200 text-left"
-      >
-        <span class="text-[12px] text-white/70">{{ item.question }}</span>
-        <span
-          class="text-[#818cf8]/40 text-xs transition-transform duration-200 select-none"
-          :class="open === index ? 'rotate-180' : ''"
-        >▾</span>
-      </button>
-
-      <div v-if="open === index" class="bg-[#0c0c1a] border-t border-indigo-600/10 px-4 py-4">
-        <p class="text-[11px] text-white/40 leading-relaxed break-words">{{ item.answer }}</p>
-      </div>
-    </div>
-  </div>
+  <Card class="gap-0 py-0">
+    <Accordion type="single" collapsible :default-value="items[0]!.question">
+      <AccordionItem v-for="item in items" :key="item.question" :value="item.question" class="px-5 last:border-b-0">
+        <AccordionTrigger class="py-4 text-left hover:no-underline">
+          <span class="text-sm">{{ item.question }}</span>
+        </AccordionTrigger>
+        <AccordionContent>
+          <p class="text-sm leading-relaxed text-muted-foreground">{{ item.answer }}</p>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  </Card>
 </template>

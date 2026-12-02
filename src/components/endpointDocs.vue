@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import { Badge } from '@/components/ui/badge'
+import { Card } from '@/components/ui/card'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 interface Param {
   name: string
@@ -42,7 +46,7 @@ const endpoints: Endpoint[] = [
   {
     path: '/getCity',
     description: 'Returns cities filtered by country and optional criteria. Fetches missing data from Wikipedia automatically.',
-    example: 'https:/api./geohub.pm/getCity?country=Spain&city=Madrid&minPopulation=100000',
+    example: 'https://api.geohub.pm/getCity?country=Spain&city=Madrid&minPopulation=100000',
     params: [
       { name: 'country', type: 'string', required: true, description: 'Filter cities by country name.' },
       { name: 'city', type: 'string', required: false, description: 'Filter by city name.' },
@@ -70,76 +74,67 @@ const endpoints: Endpoint[] = [
   },
 ]
 
-const open = ref<string | null>(null)
-
-function toggle(path: string) {
-  open.value = open.value === path ? null : path
-}
+const open = ref<string | undefined>()
 </script>
 
 <template>
-  <div class="space-y-2 font-terminal">
-    <div
-      v-for="ep in endpoints"
-      :key="ep.path"
-      class="border border-indigo-600/15 rounded-md overflow-hidden"
-    >
-      <!-- Header row -->
-      <button
-        @click="toggle(ep.path)"
-        class="w-full flex items-center justify-between px-4 py-3 bg-[#0F0F20] hover:bg-[#161630] transition-colors duration-200 text-left"
-      >
-        <div class="flex items-center gap-3">
-          <span class="text-[9px] text-[#818cf8]/50 tracking-widest uppercase">GET</span>
-          <span class="text-sm text-[#34d399]">{{ ep.path }}</span>
-          <span class="text-[10px] text-white/25 hidden sm:inline">— {{ ep.description }}</span>
-        </div>
-        <span
-          class="text-[#818cf8]/40 text-xs transition-transform duration-200 select-none"
-          :class="open === ep.path ? 'rotate-180' : ''"
-        >▾</span>
-      </button>
-
-      <!-- Body -->
-      <div v-if="open === ep.path" class="bg-[#0c0c1a] border-t border-indigo-600/10 px-4 py-4 space-y-4">
-
-        <!-- Description (mobile only, already shown inline on sm+) -->
-        <p class="text-[11px] text-white/30 sm:hidden">{{ ep.description }}</p>
-
-        <!-- Example URL -->
-        <div>
-          <div class="text-[9px] text-[#818cf8]/40 tracking-[0.2em] uppercase mb-1">Example request</div>
-          <div class="bg-[#161630] rounded px-3 py-2 text-[11px] text-[#34d399] break-all">
-            {{ ep.example }}
+  <Card class="gap-0 py-0">
+    <Accordion v-model="open" type="single" collapsible>
+      <AccordionItem v-for="ep in endpoints" :key="ep.path" :value="ep.path" class="px-5 last:border-b-0">
+        <AccordionTrigger class="py-4 hover:no-underline">
+          <div class="flex min-w-0 flex-wrap items-center gap-2.5">
+            <Badge variant="secondary" class="font-mono text-[10px] tracking-wider">GET</Badge>
+            <code class="font-mono text-sm text-foreground">{{ ep.path }}</code>
+            <span class="hidden truncate text-xs text-muted-foreground sm:inline">{{ ep.description }}</span>
           </div>
-        </div>
+        </AccordionTrigger>
 
-        <!-- Params table -->
-        <div v-if="ep.params.length">
-          <div class="text-[9px] text-[#818cf8]/40 tracking-[0.2em] uppercase mb-2">Parameters</div>
-          <div class="space-y-1">
-            <div
-              v-for="param in ep.params"
-              :key="param.name"
-              class="grid grid-cols-[auto_auto_1fr] sm:grid-cols-[120px_80px_60px_1fr] gap-x-4 gap-y-1 items-start py-2 border-b border-indigo-600/10 last:border-0"
-            >
-              <span class="text-[#818cf8] text-xs">{{ param.name }}</span>
-              <span class="text-[#fb923c] text-[10px]">{{ param.type }}</span>
-              <span
-                class="text-[10px] px-1.5 py-0.5 rounded text-center leading-tight"
-                :class="param.required ? 'text-[#f87171] bg-[#2c1515]' : 'text-[#94a3b8] bg-white/5'"
-              >{{ param.required ? 'required' : 'optional' }}</span>
-              <span class="text-[10px] text-white/30 col-span-3 sm:col-span-1">
-                {{ param.description }}
-                <span v-if="param.default" class="text-[#94a3b8]"> Default: {{ param.default }}.</span>
-              </span>
+        <AccordionContent class="space-y-4">
+          <p class="text-xs text-muted-foreground sm:hidden">{{ ep.description }}</p>
+
+          <div>
+            <div class="mb-1.5 font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">Example request</div>
+            <div class="rounded-md border border-border/60 bg-muted/30 px-3 py-2 font-mono text-xs break-all">
+              {{ ep.example }}
             </div>
           </div>
-        </div>
 
-        <div v-else class="text-[10px] text-white/20">No parameters required.</div>
+          <div v-if="ep.params.length">
+            <div class="mb-1 font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">Parameters</div>
+            <Table>
+              <TableHeader>
+                <TableRow class="hover:bg-transparent">
+                  <TableHead class="h-8 px-2 font-mono text-[10px] uppercase">Name</TableHead>
+                  <TableHead class="h-8 px-2 font-mono text-[10px] uppercase">Type</TableHead>
+                  <TableHead class="h-8 px-2 font-mono text-[10px] uppercase">Required</TableHead>
+                  <TableHead class="h-8 px-2 font-mono text-[10px] uppercase">Description</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow v-for="param in ep.params" :key="param.name" class="hover:bg-transparent">
+                  <TableCell class="px-2 py-2 font-mono text-xs">{{ param.name }}</TableCell>
+                  <TableCell class="px-2 py-2 font-mono text-xs text-muted-foreground">{{ param.type }}</TableCell>
+                  <TableCell class="px-2 py-2">
+                    <Badge
+                      variant="outline"
+                      class="font-mono text-[10px]"
+                      :class="param.required ? 'border-destructive/40 text-destructive' : 'text-muted-foreground'"
+                    >
+                      {{ param.required ? 'required' : 'optional' }}
+                    </Badge>
+                  </TableCell>
+                  <TableCell class="px-2 py-2 text-xs text-muted-foreground">
+                    {{ param.description }}
+                    <span v-if="param.default"> Default: {{ param.default }}.</span>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </div>
 
-      </div>
-    </div>
-  </div>
+          <p v-else class="text-xs text-muted-foreground">No parameters required.</p>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  </Card>
 </template>

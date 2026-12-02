@@ -1,19 +1,22 @@
 <script setup lang="ts">
+const stats = [
+  { value: '250', label: 'countries', color: 'text-primary' },
+  { value: '150k', label: 'cities', color: 'text-emerald-400' },
+  { value: '50ms', label: 'avg response', color: 'text-amber-400' },
+]
 </script>
 
 <template>
-  <section class="flex w-full mx-auto items-center justify-center border-y border-gray-500/20 bg-[#0F0F20]/40 select-none">
-    <div class="border-r border-gray-500/20 px-6 sm:px-16 md:px-30 text-xl sm:text-2xl h-20 sm:h-30 flex flex-col justify-center items-center text-center flex-1">
-        <div class="text-[#818cf8]">250</div>
-        <div class="text-white/50 text-xs sm:text-sm">countries</div>
-    </div>
-    <div class="border-r border-gray-500/20 px-6 sm:px-16 md:px-30 text-xl sm:text-2xl h-20 sm:h-30 flex flex-col justify-center items-center text-center flex-1">
-        <div class="text-[#34d399]">150k</div>
-        <div class="text-white/50 text-xs sm:text-sm">cities</div>
-    </div>
-    <div class="border-r border-gray-500/20 px-6 sm:px-16 md:px-30 text-xl sm:text-2xl h-20 sm:h-30 flex flex-col justify-center items-center text-center flex-1">
-        <div class="text-[#fb923c]">50</div>
-        <div class="text-white/50 text-xs sm:text-sm">ms</div>
+  <section class="relative z-10 border-y border-border/60 bg-card/30">
+    <div class="mx-auto grid w-full max-w-6xl grid-cols-1 divide-y divide-border/60 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6">
+      <div
+        v-for="stat in stats"
+        :key="stat.label"
+        class="flex flex-col items-center justify-center gap-1 py-8"
+      >
+        <div class="font-heading text-3xl" :class="stat.color">{{ stat.value }}</div>
+        <div class="text-xs tracking-wider text-muted-foreground uppercase">{{ stat.label }}</div>
+      </div>
     </div>
   </section>
 </template>

@@ -1,7 +1,13 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
-import { requestStore } from '@/store/requests'
+import { onMounted, reactive, ref } from 'vue'
+import { SendIcon } from '@lucide/vue'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { API_BASE } from '@/config'
+import { requestStore } from '@/store/requests'
 
 const request = requestStore()
 
@@ -96,90 +102,81 @@ async function sendRequest() {
   request.endpoint = selected.value.path
   request.selection = paramValues['country'] ?? ''
   request.responseType = selected.value.category
-  console.log(request.response)
 }
 
 const hasCountryParam = (ep: Endpoint) => ep.params.some(p => p.name === 'country')
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="mt-5 space-y-5">
     <div>
-      <h2 class="text-4xl md:text-6xl font-serif">Test it now!</h2>
-      <p class="text-white/50 mt-1">Search any country or city and see the response instantly.</p>
+      <h2 class="font-heading text-3xl">Test it now</h2>
+      <p class="mt-1 text-sm text-muted-foreground">Pick an endpoint, fill the params and see the response.</p>
     </div>
 
     <!-- Endpoint selector -->
     <div class="flex flex-wrap gap-2">
-      <button
+      <Button
         v-for="ep in endpoints"
         :key="ep.path"
+        size="sm"
+        :variant="selected.path === ep.path ? 'secondary' : 'outline'"
+        class="font-mono text-xs"
         @click="selectEndpoint(ep)"
-        :class="selected.path === ep.path
-          ? 'border-accent text-accent bg-accent/5'
-          : 'border-accent/20 text-white/25 hover:border-accent/40 hover:text-white/50'"
-        class="font-terminal text-xs px-3 py-1.5 border rounded-sm transition-colors duration-200"
       >
         {{ ep.path }}
-      </button>
+      </Button>
     </div>
 
-    <!-- Selected endpoint info -->
-    <div class="border border-indigo-600/15 bg-[#161630]/40 rounded-md px-4 py-3 space-y-4">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="font-terminal text-[10px] text-[#818cf8]/40 tracking-widest uppercase">GET</span>
-        <span class="font-terminal text-sm text-[#34d399]">{{ selected.path }}</span>
-        <span class="font-terminal text-[10px] text-white/20 hidden sm:inline">—</span>
-        <span class="font-terminal text-[10px] text-white/30 hidden sm:inline">{{ selected.description }}</span>
-      </div>
+    <Card>
+      <CardContent class="space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <Badge variant="secondary" class="font-mono text-[10px] tracking-wider">GET</Badge>
+          <code class="font-mono text-sm text-foreground">{{ selected.path }}</code>
+          <span class="text-xs text-muted-foreground">— {{ selected.description }}</span>
+        </div>
 
-      <!-- Params -->
-      <div v-if="selected.params.length" class="space-y-3">
-        <div
-          class="grid gap-2"
-          :class="selected.params.length > 2 ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2'"
-        >
-          <div v-for="param in selected.params" :key="param.name" class="flex flex-col gap-1">
-            <label class="font-terminal text-[9px] text-[#818cf8]/50 tracking-[0.15em] uppercase">
-              {{ param.name }}<span v-if="param.required" class="text-[#f87171] ml-0.5">*</span>
-            </label>
-            <input
-              v-model="paramValues[param.name]"
-              :placeholder="param.placeholder"
-              :type="param.type === 'number' ? 'number' : 'text'"
-              @keydown.enter="sendRequest"
-              class="border border-accent/25 rounded-sm px-3 py-1.5 bg-[#0F0F20] font-terminal text-xs text-white/80 focus:border-accent outline-none transition-colors placeholder:text-white/15"
+        <div v-if="selected.params.length" class="space-y-4">
+          <div
+            class="grid gap-3"
+            :class="selected.params.length > 2 ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2'"
+          >
+            <div v-for="param in selected.params" :key="param.name" class="flex flex-col gap-2">
+              <Label :for="`param-${param.name}`" class="font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
+                {{ param.name }}<span v-if="param.required" class="text-destructive">*</span>
+              </Label>
+              <Input
+                :id="`param-${param.name}`"
+                v-model="paramValues[param.name]"
+                :placeholder="param.placeholder"
+                :type="param.type === 'number' ? 'number' : 'text'"
+                class="font-mono text-xs"
+                @keydown.enter="sendRequest"
+              />
+            </div>
+          </div>
+
+          <div v-if="hasCountryParam(selected)" class="flex flex-wrap gap-1.5">
+            <Button
+              v-for="s in suggestions"
+              :key="s"
+              size="xs"
+              :variant="paramValues['country'] === s ? 'secondary' : 'ghost'"
+              class="rounded-full text-[11px]"
+              @click="paramValues['country'] = s"
             >
+              {{ s }}
+            </Button>
           </div>
         </div>
 
-        <!-- Country suggestions -->
-        <div v-if="hasCountryParam(selected)" class="flex flex-wrap gap-1 pt-1">
-          <button
-            v-for="s in suggestions"
-            :key="s"
-            @click="paramValues['country'] = s"
-            :class="paramValues['country'] === s
-              ? 'border-accent/60 text-white/70'
-              : 'border-accent/20 text-white/25 hover:border-accent/40 hover:text-white/50'"
-            class="font-terminal text-[10px] px-2 py-0.5 border rounded-full transition-colors duration-200"
-          >
-            {{ s }}
-          </button>
-        </div>
-      </div>
+        <p v-else class="text-xs text-muted-foreground">No parameters required.</p>
 
-      <div v-else class="font-terminal text-[10px] text-white/20">
-        No parameters required
-      </div>
-    </div>
-
-    <!-- Send -->
-    <button
-      @click="sendRequest"
-      class="font-terminal text-sm px-6 py-2 border border-accent/40 rounded-sm bg-[#0F0F20] text-accent/60 hover:border-accent hover:text-accent transition-colors duration-300"
-    >
-      send →
-    </button>
+        <Button @click="sendRequest">
+          Send request
+          <SendIcon />
+        </Button>
+      </CardContent>
+    </Card>
   </div>
 </template>

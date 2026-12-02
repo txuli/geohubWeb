@@ -1,14 +1,25 @@
 <script setup lang="ts">
+import { Button } from '@/components/ui/button'
 </script>
 
 <template>
-  <header class=" w-full">
-        <nav class="h-12 flex justify-between  ">
-            <img src="/geohub-logo.svg" alt="GeoHub" class="my-auto ml-5 h-11 w-auto" />
-            <div class="my-auto">
-                    <a class="my-auto mx-5 font-syne text-[#4C515E] hover:text-white transition-all hover:cursor-pointer z-10" href="#live-explorer">Explore</a>
-                    <a class="my-auto mx-5 font-syne text-[#4C515E] hover:text-white transition-all hover:cursor-pointer z-10" href="#endpoints">Docs</a>
-            </div>
-        </nav>
+  <header class="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <nav class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
+      <a href="#top" class="flex items-center gap-2">
+        <img src="/geohub-logo.svg" alt="GeoHub" class="h-9 w-auto" />
+      </a>
+
+      <div class="flex items-center gap-1">
+        <Button as="a" href="#live-explorer" variant="ghost" size="sm" class="text-muted-foreground">
+          Explore
+        </Button>
+        <Button as="a" href="#endpoints" variant="ghost" size="sm" class="text-muted-foreground">
+          Docs
+        </Button>
+        <Button as="a" href="#live-explorer" size="sm" class="ml-2">
+          Try the API
+        </Button>
+      </div>
+    </nav>
   </header>
 </template>

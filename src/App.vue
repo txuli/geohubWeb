@@ -15,43 +15,47 @@ import { requestStore } from './store/requests'
 const request = requestStore()
 </script>
 
-<template class="">
-  <div class="relative min-h-screen w-full bg-[#05050d]">
+<template>
+  <div class="relative min-h-screen w-full bg-background">
     <div
-      class="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:50px_54px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]">
-    </div>
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff0f_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0f_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_60%_45%_at_50%_0%,#000_60%,transparent_100%)]"
+    />
 
-    <!-- Contenido encima del fondo -->
-    <div class="relative z-10 flex min-h-screen flex-col bg-[#0f0f20]/30">
-      <Header />
+    <Header />
+
+    <main class="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
       <MainTitle />
 
       <Terminal />
-      <Stats />
-      <section class="w-full px-4 sm:px-8 md:w-5/6 lg:w-4/6 mx-auto my-16">
-        <Title title="LIVE EXPLORER" />
-        <Queries/>
-        <div class="flex flex-col md:flex-row gap-4 w-full mt-6">
-          <Response/>
-          <ResponseFormatted v-if="!request.responseType || request.responseType === 'country'" />
-          <ResponseFormattedCity v-else />
+    </main>
+
+    <Stats />
+
+    <section class="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <Title title="LIVE EXPLORER" />
+      <Queries />
+      <div class="mt-6 flex w-full flex-col gap-4 md:flex-row">
+        <Response />
+        <ResponseFormatted v-if="!request.responseType || request.responseType === 'country'" />
+        <ResponseFormattedCity v-else />
+      </div>
+
+      <div class="mt-20">
+        <Title title="ENDPOINTS" />
+        <div class="mt-4">
+          <EndpointDocs />
         </div>
-        <div class="mt-16">
-          <Title title="ENDPOINTS" />
-          <div class="mt-4">
-            <EndpointDocs />
-          </div>
+      </div>
+
+      <div class="mt-20">
+        <Title title="FAQ" />
+        <div class="mt-4">
+          <Faq />
         </div>
-        <div class="mt-16">
-          <Title title="FAQ" />
-          <div class="mt-4">
-            <Faq />
-          </div>
-        </div>
-      </section>
-      <Footer />
-    </div>
+      </div>
+    </section>
+
+    <Footer />
   </div>
 </template>
-
-<style scoped></style>

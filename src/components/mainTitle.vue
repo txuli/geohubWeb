@@ -1,40 +1,37 @@
+<script setup lang="ts">
+import { ArrowRightIcon } from '@lucide/vue'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+</script>
+
 <template>
-  <section class="relative flex flex-col items-center justify-center text-center px-6 overflow-hidden">
-
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full pointer-events-none"
-      style="background: radial-gradient(ellipse, rgba(99,102,241,0.15) 0%, transparent 70%)"
-    />
-
-    <div class="select-none relative z-10 flex items-center gap-2 border border-white/20 bg-white/6 rounded-full px-4 py-1.5 text-sm text-white/70 mb-10 fade-up" style="animation-delay: 0ms">
-      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-      NOW LIVE
+  <section id="top" class="relative flex flex-col items-center justify-center px-2 pb-14 pt-20 text-center sm:pt-28">
+    <div class="fade-up" style="animation-delay: 0ms">
+      <Badge variant="outline" class="gap-2 rounded-full border-border bg-card/60 px-3 py-1 text-xs font-normal text-muted-foreground">
+        <span class="size-1.5 rounded-full bg-emerald-400" />
+        All systems operational
+      </Badge>
     </div>
 
-    <div class="relative z-10 mb-6 fade-up select-none" style="animation-delay: 100ms">
-      <h1 class="text-5xl sm:text-7xl font-bold font-serif text-white leading-tight">
-        Every country.
-      </h1>
-      <h1 class="text-5xl sm:text-7xl font-bold font-serif italic text-[#818CF8] leading-tight">
-        Every city.
-      </h1>
-    </div>
+    <h1 class="fade-up mt-8 max-w-3xl font-heading text-5xl leading-[1.05] tracking-tight text-foreground sm:text-6xl md:text-7xl" style="animation-delay: 100ms">
+      Every country.
+      <span class="block text-primary italic">Every city.</span>
+    </h1>
 
-    <p class="relative z-10 text-white/50 text-base max-w-md leading-relaxed mb-10 fade-up" style="animation-delay: 200ms">
-      A modern REST API to access detailed geographic data — population, coordinates, time zones, and more, in milliseconds.
+    <p class="fade-up mt-6 max-w-xl text-balance text-base leading-relaxed text-muted-foreground" style="animation-delay: 180ms">
+      A modern REST API for geographic data — population, coordinates, time zones and more,
+      in milliseconds. Free, no API key.
     </p>
 
-    <div class="relative z-10 flex gap-3 mb-10 fade-up" style="animation-delay: 300ms">
-      <a href="#live-explorer" class="px-6 py-3 rounded-xl bg-indigo-500 text-white font-medium
-               shadow-[0_0_25px_rgba(99,102,241,0.6)]
-               hover:shadow-[0_0_35px_rgba(99,102,241,0.9)]
-               transition duration-300 hover:cursor-pointer">
+    <div class="fade-up mt-9 flex flex-col gap-3 sm:flex-row" style="animation-delay: 260ms">
+      <Button as="a" href="#live-explorer" size="lg" class="px-5">
         Try the API
-      </a>
-      <a href="#endpoints" class="border border-white/20 hover:border-white/40 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
-        View Docs →
-      </a>
+        <ArrowRightIcon />
+      </Button>
+      <Button as="a" href="#endpoints" size="lg" variant="outline" class="px-5">
+        Read the docs
+      </Button>
     </div>
-
   </section>
 </template>
 
@@ -42,7 +39,7 @@
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -53,5 +50,12 @@
 .fade-up {
   opacity: 0;
   animation: fadeUp 0.6s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    opacity: 1;
+    animation: none;
+  }
 }
 </style>
